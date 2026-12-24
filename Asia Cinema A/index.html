@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="km" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asia Cinemakh — Full HD Streaming OTT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Khmer"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            charcoal: '#121216',
+            panel: '#18181f',
+            crimson: '#e11d48',
+            gold: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* DRM Protection Simulation when enabled in Super Admin */
+    body.drm-no-copy {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @media print {
+      body.drm-no-record * { display: none !important; }
+    }
+    .poster-shine {
+      background: linear-gradient(125deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 45%, rgba(225,29,72,0.12) 100%);
+    }
+    .glass-nav {
+      background: rgba(18, 18, 22, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .hero-fade {
+      background: linear-gradient(to top, #09090b 0%, rgba(9,9,11,0.75) 45%, rgba(9,9,11,0.15) 100%);
+    }
+    .toast-enter {
+      animation: toastSlide 0.25s ease-out forwards;
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-obsidian text-zinc-100 pb-24 md:pb-12">
+  <div id="app"></div>
+
+  <script>
+    // =========================================================================
+    // 1. MULTI-LANGUAGE DICTIONARY (KHMER DEFAULT)
+    // =========================================================================
+    const I18N = {
+      km: {
+        brandTag: 'FULL HD 1080p',
+        search: 'ស្វែងរក',
+        wallet: 'កាបូប',
+        promo: 'ប្រម៉ូសិន',
+        notif: 'សារថ្មីៗ',
+        trending: 'រឿងកំពុងពេញនិយមថ្មីៗ',
+        freeTrailers: 'វីឌីអូស្លាយឈុតឆាកខ្លី (មើលហ្វ្រី)',
+        allMovies: 'រឿងទាំងអស់',
+        myList: 'រឿងរបស់អ្នក',
+        home: 'ទំព័រដើម',
+        reels: 'ឈុតខ្លី',
+        account: 'គណនី',
+        memberBadge: 'សមាជិក',
+        ppvBadge: '$1.50',
+        freeBadge: 'ហ្វ្រី',
+        watchNow: 'មើលឥឡូវនេះ',
+        buyMovie: 'ទិញរឿងនេះ ($1.50)',
+        vipPlans: 'គម្រោងសមាជិកពិសេស',
+        favorite: 'ចូលចិត្ត',
+        favorited: 'បានរក្សាទុក',
+        countries: 'ជ្រើសរើសប្រទេស',
+        genres: 'ប្រភេទអារម្មណ៍សាច់រឿង',
+        allCountries: 'គ្រប់ប្រទេស',
+        allGenres: 'គ្រប់ប្រភេទ',
+        superAdmin: 'Super Admin',
+        checkout: 'បង់ប្រាក់ & KHQR',
+        history: 'ប្រវត្តិទិញ & មើល',
+        affiliate: 'ណែនាំរកលុយ (20%)',
+        transferWithdraw: 'ផ្ទេរប្រាក់ & ដកប្រាក់',
+        signIn: 'ចូលគណនី / ចុះឈ្មោះ',
+        logout: 'ចាកចេញ',
+        unlocked: 'បានដោះសោរួច',
+        ageWarn: 'កម្រិត 18+ / ស៊ីអារម្មណ៍'
+      },
+      en: {
+        brandTag: 'FULL HD 1080p',
+        search: 'Search',
+        wallet: 'Wallet',
+        promo: 'Promos',
+        notif: 'Alerts',
+        trending: 'Trending Full Movies',
+        freeTrailers: 'Free Short Trailer Slides',
+        allMovies: 'All Movies',
+        myList: 'My Watchlist',
+        home: 'Home',
+        reels: 'Trailers',
+        account: 'Account',
+        memberBadge: 'Member',
+        ppvBadge: '$1.50',
+        freeBadge: 'FREE',
+        watchNow: 'Watch Now',
+        buyMovie: 'Buy Movie ($1.50)',
+        vipPlans: 'VIP Membership Plans',
+        favorite: 'Favorite',
+        favorited: 'Saved',
+        countries: 'Countries',
+        genres: 'Genres',
+        allCountries: 'All Countries',
+        allGenres: 'All Genres',
+        superAdmin: 'Super Admin',
+        checkout: 'Checkout & KHQR',
+        history: 'History',
+        affiliate: 'Affiliate (20%)',
+        transferWithdraw: 'Transfer & Withdraw',
+        signIn: 'Sign In / Register',
+        logout: 'Sign Out',
+        unlocked: 'Unlocked',
+        ageWarn: '18+ / Erotic'
+      },
+      zh: {
+        brandTag: '全高清 1080p',
+        search: '搜索',
+        wallet: '钱包',
+        promo: '优惠',
+        notif: '通知',
+        trending: '热门完整电影',
+        freeTrailers: '免费精彩预告片',
+        allMovies: '全部影片',
+        myList: '我的片单',
+        home: '首页',
+        reels: '预告',
+        account: '我的',
+        memberBadge: '会员',
+        ppvBadge: '$1.50',
+        freeBadge: '免费',
+        watchNow: '立即观看',
+        buyMovie: '单集购买 ($1.50)',
+        vipPlans: 'VIP 会员套餐',
+        favorite: '收藏',
+        favorited: '已收藏',
+        countries: '国家/地区',
+        genres: '电影类型',
+        allCountries: '所有国家',
+        allGenres: '所有类型',
+        superAdmin: '超级后台',
+        checkout: '支付与 KHQR',
+        history: '观影与订单',
+        affiliate: '推广返佣 (20%)',
+        transferWithdraw: '转账与提现',
+        signIn: '登录 / 注册',
+        logout: '退出',
+        unlocked: '已解锁',
+        ageWarn: '18+ 成人向'
+      },
+      vi: {
+        brandTag: 'FULL HD 1080p',
+        search: 'Tìm kiếm',
+        wallet: 'Ví',
+        promo: 'Ưu đãi',
+        notif: 'Thông báo',
+        trending: 'Phim Full Thịnh Hành',
+        freeTrailers: 'Trailer Ngắn Miễn Phí',
+        allMovies: 'Tất Cả Phim',
+        myList: 'Danh Sách Của Tôi',
+        home: 'Trang chủ',
+        reels: 'Trailer',
+        account: 'Tài khoản',
+        memberBadge: 'Hội viên',
+        ppvBadge: '$1.50',
+        freeBadge: 'MIỄN PHÍ',
+        watchNow: 'Xem Ngay',
+        buyMovie: 'Mua Phim ($1.50)',
+        vipPlans: 'Gói Hội Viên VIP',
+        favorite: 'Yêu thích',
+        favorited: 'Đã lưu',
+        countries: 'Quốc gia',
+        genres: 'Thể loại',
+        allCountries: 'Tất cả quốc gia',
+        allGenres: 'Tất cả thể loại',
+        superAdmin: 'Super Admin',
+        checkout: 'Thanh toán & KHQR',
+        history: 'Lịch sử',
+        affiliate: 'Tiếp thị (20%)',
+        transferWithdraw: 'Chuyển & Rút tiền',
+        signIn: 'Đăng nhập / Đăng ký',
+        logout: 'Đăng xuất',
+        unlocked: 'Đã mở khóa',
+        ageWarn: '18+ Nhạy cảm'
+      },
+      ja: {
+        brandTag: 'フルHD 1080p',
+        search: '検索',
+        wallet: 'ウォレット',
+        promo: '特典',
+        notif: '通知',
+        trending: '人気の映画',
+        freeTrailers: '無料ショート予告',
+        allMovies: 'すべての映画',
+        myList: 'マイリスト',
+        home: 'ホーム',
+        reels: '予告',
+        account: 'アカウント',
+        memberBadge: '会員',
+        ppvBadge: '$1.50',
+        freeBadge: '無料',
+        watchNow: '今すぐ観る',
+        buyMovie: '単品購入 ($1.50)',
+        vipPlans: 'VIPメンバーシップ',
+        favorite: 'お気に入り',
+        favorited: '保存済み',
+        countries: '国・地域',
+        genres: 'ジャンル',
+        allCountries: 'すべての国',
+        allGenres: 'すべてのジャンル',
+        superAdmin: 'スーパー管理',
+        checkout: '決済・KHQR',
+        history: '履歴',
+        affiliate: 'アフィリエイト (20%)',
+        transferWithdraw: '送金・出金',
+        signIn: 'ログイン / 登録',
+        logout: 'ログアウト',
+        unlocked: '解除済み',
+        ageWarn: '18+ 刺激強'
+      },
+      ms: {
+        brandTag: 'FULL HD 1080p',
+        search: 'Cari',
+        wallet: 'Dompet',
+        promo: 'Promo',
+        notif: 'Notis',
+        trending: 'Filem Penuh Trending',
+        freeTrailers: 'Treler Pendek Percuma',
+        allMovies: 'Semua Filem',
+        myList: 'Senarai Saya',
+        home: 'Utama',
+        reels: 'Treler',
+        account: 'Akaun',
+        memberBadge: 'Ahli',
+        ppvBadge: '$1.50',
+        freeBadge: 'PERCUMA',
+        watchNow: 'Tonton Sekarang',
+        buyMovie: 'Beli Filem ($1.50)',
+        vipPlans: 'Pelan Ahli VIP',
+        favorite: 'Simpan',
+        favorited: 'Disimpan',
+        countries: 'Negara',
+        genres: 'Genre',
+        allCountries: 'Semua Negara',
+        allGenres: 'Semua Genre',
+        superAdmin: 'Super Admin',
+        checkout: 'Bayar & KHQR',
+        history: 'Sejarah',
+        affiliate: 'Affiliate (20%)',
+        transferWithdraw: 'Pindah & Keluar',
+        signIn: 'Log Masuk / Daftar',
+        logout: 'Log Keluar',
+        unlocked: 'Dibuka',
+        ageWarn: '18+ Dewasa'
+      },
+      id: {
+        brandTag: 'FULL HD 1080p',
+        search: 'Cari',
+        wallet: 'Dompet',
+        promo: 'Promo',
+        notif: 'Notifikasi',
+        trending: 'Film Lengkap Populer',
+        freeTrailers: 'Cuplikan Trailer Gratis',
+        allMovies: 'Semua Film',
+        myList: 'Daftar Saya',
+        home: 'Beranda',
+        reels: 'Trailer',
+        account: 'Akun',
+        memberBadge: 'Member',
+        ppvBadge: '$1.50',
+        freeBadge: 'GRATIS',
+        watchNow: 'Tonton Sekarang',
+        buyMovie: 'Beli Film ($1.50)',
+        vipPlans: 'Paket Member VIP',
+        favorite: 'Favorit',
+        favorited: 'Tersimpan',
+        countries: 'Negara',
+        genres: 'Genre',
+        allCountries: 'Semua Negara',
+        allGenres: 'Semua Genre',
+        superAdmin: 'Super Admin',
+        checkout: 'Bayar & KHQR',
+        history: 'Riwayat',
+        affiliate: 'Afiliasi (20%)',
+        transferWithdraw: 'Transfer & Tarik',
+        signIn: 'Masuk / Daftar',
+        logout: 'Keluar',
+        unlocked: 'Terbuka',
+        ageWarn: '18+ Dewasa'
+      }
+    };
+
+    const LANGUAGES = [
+      { code: 'km', label: 'ខ្មែរ (KH)' },
+      { code: 'en', label: 'English' },
+      { code: 'zh', label: '中文 (ZH)' },
+      { code: 'vi', label: 'Tiếng Việt' },
+      { code: 'ja', label: '日本語' },
+      { code: 'ms', label: 'Bahasa Melayu' },
+      { code: 'id', label: 'Bahasa Indonesia' }
+    ];
+
+    const COUNTRIES = [
+      { id: 'ALL', label: 'គ្រប់ប្រទេស', flag: '🌏' },
+      { id: 'KH', label: 'កម្ពុជា (ខ្មែរ)', flag: '🇰🇭' },
+      { id: 'CN', label: 'ចិន (China)', flag: '🇨🇳' },
+      { id: 'ID', label: 'ឥណ្ឌូនេស៊ី', flag: '🇮🇩' },
+      { id: 'VN', label: 'វៀតណាម', flag: '🇻🇳' },
+      { id: 'PH', label: 'ហ្វីលីពីន', flag: '🇵🇭' },
+      { id: 'JP', label: 'ជប៉ុន', flag: '🇯🇵' },
+      { id: 'US', label: 'អាមេរិក (USA)', flag: '🇺🇸' },
+      { id: 'HK', label: 'ហុងកុង', flag: '🇭🇰' },
+      { id: 'TW', label: 'តៃវ៉ាន់', flag: '🇹🇼' },
+      { id: 'MY', label: 'ម៉ាឡេស៊ី', flag: '🇲🇾' },
+      { id: 'LA', label: 'ឡាវ', flag: '🇱🇦' },
+      { id: 'MM', label: 'មីយ៉ាន់ម៉ា / ភូមា', flag: '🇲🇲' }
+    ];
+
+    const GENRES = [
+      'ALL',
+      'រឿងខ្មោច (Horror)',
+      'រឿងភ័យរន្ធត់ (Thriller)',
+      'រឿងស្នេហា (Romance)',
+      'រឿងមនោសញ្ចេតនា (Melodrama)',
+      'រឿងកម្សត់និងអប់រំ (Drama & Education)',
+      'រឿងសង្គ្រាម (War)',
+      'ផ្សងព្រេងនិងវេទមន្ត (Adventure & Fantasy)',
+      'កំប្លែង (Comedy)',
+      'ជីវិតគ្រួសារ (Family Life)',
+      'Animals Trailer',
+      'រឿងស៊ីអារម្មណ៍បែបសិច 18+ (Erotic)',
+      'Action',
+      'Sci-Fi',
+      'Documentary',
+      'Mystery',
+      'Crime'
+    ];
+
+    const VIP_PLANS = [
+      { id: '1m', name: '1 ខែ (1 Month)', price: 10.00, badge: 'Popular' },
+      { id: '3m', name: '3 ខែ (3 Months)', price: 25.00, badge: 'Save 17%' },
+      { id: '6m', name: '6 ខែ (6 Months)', price: 50.00, badge: 'Best Value' },
+      { id: '1y', name: '1 ឆ្នាំ (1 Year)', price: 88.00, badge: 'VIP Max' }
+    ];
+
+    const PROMO_CODES = {
+      'ASIA2026': { discountPct: 20, label: 'ប្រម៉ូសិនខែនេះ -20%' },
+      'KHMER10': { discountPct: 10, label: 'បញ្ចុះតម្លៃ 10%' },
+      'VIP50': { discountPct: 50, label: 'Flash Sale -50%' }
+    };
+
+    // =========================================================================
+    // 2. INITIAL SEED DATA (MOVIES & HERO SLIDER)
+    // =========================================================================
+    const INITIAL_MOVIES = [
+      {
+        id: 'm1',
+        title: 'ផ្ទះខ្មោចលង (Haunted Manor)',
+        country: 'KH',
+        genre: 'រឿងខ្មោច (Horror)',
+        duration: '1h 33m',
+        quality: 'FULL HD',
+        access: 'member', // 'member' | 'ppv' | 'free'
+        price: 1.50,
+        active: true,
+        palette: ['#7f1d1d', '#18181b', '#e11d48'],
+        shortClip: 'ឈុតខ្លី 0:42 — សំឡេងគោះទ្វារកណ្តាលយប់នៅផ្ទះចាស់...',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        synopsis: 'គ្រួសារមួយផ្លាស់ចូលផ្ទះបុរាណនៅជាយក្រុង ហើយត្រូវប្រឈមមុខនឹងអាថ៌កំបាំងខ្មោចលងដ៏គួរឲ្យរន្ធត់។'
+      },
+      {
+        id: 'm2',
+        title: 'អន្ទាក់បាប (Sin Trap)',
+        country: 'KH',
+        genre: 'រឿងភ័យរន្ធត់ (Thriller)',
+        duration: '1h 33m',
+        quality: 'FULL HD',
+        access: 'member',
+        price: 1.50,
+        active: true,
+        palette: ['#4c0519', '#09090b', '#fb7185'],
+        shortClip: 'ឈុតខ្លី 0:38 — កិច្ចព្រមព្រៀងងងឹតដែលគ្មានផ្លូវត្រឡប់ក្រោយ។',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        synopsis: 'ការសងសឹកដ៏ត្រជាក់របស់អ្នកដែលត្រូវគេក្បត់ក្នុងពិធីបុណ្យធំ។'
+      },
+      {
+        id: 'm3',
+        title: 'មហិច្ឆតាឧក្រិដ្ឋជន (Syndicate)',
+        country: 'HK',
+        genre: 'Crime',
+        duration: '2h 35m',
+        quality: 'FULL HD',
+        access: 'ppv',
+        price: 1.50,
+        active: true,
+        palette: ['#1e1b4b', '#09090b', '#f59e0b'],
+        shortClip: 'ឈុតខ្លី 0:51 — ការប៉ះទង្គិចគ្នានៅកំពង់ផែហុងកុង។',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+        synopsis: 'អធិការប៉ូលិសតាមប្រមាញ់មេខ្លោងគ្រឿងញៀនឆ្លងដែន។'
+      },
+      {
+        id: 'm4',
+        title: 'រដូវស្នេហ៍ក្រោមផ្កាយ (Starlight Love)',
+        country: 'KR' === 'KR' ? 'JP' : 'JP',
+        genre: 'រឿងស្នេហា (Romance)',
+        duration: '1h 58m',
+        quality: 'FULL HD',
+        access: 'free',
+        price: 0,
+        active: true,
+        palette: ['#831843', '#18181b', '#f472b6'],
+        shortClip: 'ឈុតខ្លី 0:35 — ជួបគ្នាម្តងទៀតនៅស្ថានីយ៍រថភ្លើងតូក្យូ។',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
+        synopsis: 'រឿងស្នេហាមនោសញ្ចេតនារវាងអ្នកថតរូបនិងតន្ត្រីករ។'
+      },
+      {
+        id: 'm5',
+        title: 'សង្គ្រាមមហាសមុទ្រ (Pacific Front)',
+        country: 'US',
+        genre: 'រឿងសង្គ្រាម (War)',
+        duration: '2h 14m',
+        quality: 'FULL HD',
+        access: 'ppv',
+        price: 1.50,
+        active: true,
+        palette: ['#14532d', '#09090b', '#4ade80'],
+        shortClip: 'ឈុតខ្លី 0:47 — ប្រតិបត្តិការជួយសង្គ្រោះកណ្តាលព្យុះ។',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+        synopsis: 'ភាពក្លាហាននៃកងទ័ពជើងទឹកក្នុងសមរភូមិដ៏តានតឹង។'
+      },
+      {
+        id: 'm6',
+        title: 'អាណាចក្រវេទមន្ត (Realm of Magic)',
+        country: 'CN',
+        genre: 'ផ្សងព្រេងនិងវេទមន្ត (Adventure & Fantasy)',
+        duration: '2h 05m',
+        quality: 'FULL HD',
+        access: 'member',
+        price: 1.50,
+        active: true,
+        palette: ['#581c87', '#09090b', '#c084fc'],
+        shortClip: 'ឈុតខ្លី 0:44 — ការភ្ញាក់ឡើងនៃនាគភ្លើងបុរាណ។',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
+        synopsis: 'ដំណើរផ្សងព្រេងស្វែងរកសិលាចារឹកបុរាណ។'
+      },
+      {
+        id: 'm7',
+        title: 'សត្វព្រៃអាហ្វ្រិក (Wild Savanna Trailer)',
+        country: 'ID',
+        genre: 'Animals Trailer',
+        duration: '0h 48m',
+        quality: 'FULL HD',
+        access: 'free',
+        price: 0,
+        active: true,
+        palette: ['#78350f', '#09090b', '#fbbf24'],
+        shortClip: 'ឈុតខ្លី 0:55 — ហ្វូងដំរីនិងតោក្នុងរដូវប្រាំង។',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4',
+        synopsis: 'ទិដ្ឋភាពជីវិតសត្វព្រៃកម្រក្នុងកម្រិត Full HD។'
+      },
+      {
+        id: 'm8',
+        title: 'រាត្រីកាត់ក្តី (Midnight Velvet 18+)',
+        country: 'TH' === 'TH' ? 'VN' : 'VN',
+        genre: 'រឿងស៊ីអារម្មណ៍បែបសិច 18+ (Erotic)',
+        duration: '1h 42m',
+        quality: 'FULL HD',
+        access: 'ppv',
+        price: 1.50,
+        active: true,
+        palette: ['#450a0a', '#09090b', '#f87171'],
+        shortClip: 'ឈុតខ្លី 0:30 — ឈុតឆាកអារម្មណ៍កម្រិត 18+។',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
+        synopsis: 'រឿងមនោសញ្ចេតនាកម្រិត 18+ សម្រាប់អ្នកទស្សនាពេញវ័យ។'
+      },
+      {
+        id: 'm9',
+        title: 'ជីវិតគ្រួសារយើង (Our Family Bond)',
+        country: 'MY',
+        genre: 'ជីវិតគ្រួសារ (Family Life)',
+        duration: '1h 52m',
+        quality: 'FULL HD',
+        access: 'free',
+        price: 0,
+        active: true,
+        palette: ['#0f766e', '#09090b', '#2dd4bf'],
+        shortClip: 'ឈុតខ្លី 0:40 — អាហារពេលល្ងាចដែលនាំមកនូវការអភ័យទោស។',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+        synopsis: 'រឿងអប់រំនិងកក់ក្តៅអំពីតម្លៃគ្រួសារ។'
+      },
+      {
+        id: 'm10',
+        title: 'កំប្លែងផ្សាររាត្រី (Night Market Laughs)',
+        country: 'PH',
+        genre: 'កំប្លែង (Comedy)',
+        duration: '1h 39m',
+        quality: 'FULL HD',
+        access: 'member',
+        price: 1.50,
+        active: true,
+        palette: ['#9a3412', '#09090b', '#fb923c'],
+        shortClip: 'ឈុតខ្លី 0:33 — ការច្រឡំអត្តសញ្ញាណដ៏គួរឲ្យអស់សំណើច។',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        synopsis: 'សំណើចពេញមួយរឿងជាមួយតារាកំប្លែងល្បីៗ។'
+      }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      lang: 'km',
+      country: 'ALL',
+      genre: 'ALL',
+      searchQuery: '',
+      activeNav: 'home', // 'home' | 'reels' | 'all' | 'mylist'
+      heroIndex: 0,
+      heroSlides: [
+        { id: 's1', movieId: 'm1', title: 'ផ្ទះខ្មោចលង (Haunted Manor)', subtitle: 'FULL HD • រឿងខ្មោច • កម្ពុជា', tag: 'TOP 1' },
+        { id: 's2', movieId: 'm3', title: 'មហិច្ឆតាឧក្រិដ្ឋជន (Syndicate)', subtitle: 'FULL HD • Crime • ហុងកុង', tag: 'NEW' },
+        { id: 's3', movieId: 'm6', title: 'អាណាចក្រវេទមន្ត (Realm of Magic)', subtitle: 'FULL HD • Fantasy • ចិន', tag: 'VIP' }
+      ],
+      movies: JSON.parse(JSON.stringify(INITIAL_MOVIES)),
+      favorites: ['m1', 'm4'],
+      unlockedMovies: ['m4', 'm7', 'm9'],
+      vipActiveUntil: null,
+      walletBalance: 18.50,
+      affiliateBalance: 24.00,
+      referralCode: 'ASIA-KH888',
+      user: {
+        loggedIn: true,
+        name: 'Sokha Chan',
+        contact: 'sokha@asiacinemakh.kh',
+        phone: '+855 12 345 678'
+      },
+      savedCards: [
+        { id: 'c1', brand: 'VISA', last4: '4821', exp: '09/29' }
+      ],
+      withdrawBanks: [
+        { id: 'b1', bank: 'ABA Bank', accountName: 'SOKHA CHAN', accountNo: '001 234 567' },
+        { id: 'b2', bank: 'ACLEDA Bank', accountName: 'SOKHA CHAN', accountNo: '099 887 766' }
+      ],
+      history: [
+        { id: 'h1', type: 'Watch', title: 'រដូវស្នេហ៍ក្រោមផ្កាយ', amount: 0, date: '2026-12-23', status: 'Completed' },
+        { id: 'h2', type: 'Affiliate', title: 'Referral 20% Commission', amount: 24.00, date: '2026-12-22', status: 'Credited' }
+      ],
+      gateways: {
+        khqrBank: 'ABA Bank KHQR',
+        khqrMerchant: 'ASIA CINEMAKH CO., LTD',
+        cryptoUSDT: 'TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE',
+        cryptoBTC: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',
+        cryptoETH: '0x71C7656EC7ab88b098defB751B7401B5f6d8976F',
+        cardProcessor: 'Stripe / Visa & MasterCard Gateway'
+      },
+      security: {
+        blockScreenRecord: true,
+        antiHackWaf: true,
+        blockLinkCopy: true,
+        adminContact: 'admin@asiacinemakh.kh'
+      },
+      // Modals & Drawers
+      modal: null, // 'movie' | 'player' | 'checkout' | 'account' | 'auth' | 'promo' | 'notif' | 'admin'
+      selectedMovieId: null,
+      checkoutItem: null, // { type: 'ppv'|'vip', id, title, price }
+      checkoutMethod: 'khqr', // 'khqr' | 'crypto' | 'card'
+      promoInput: '',
+      appliedPromo: null,
+      adminTab: 'security', // 'security' | 'hero' | 'payments' | 'movies' | 'upload' | 'api'
+      authMode: 'login', // 'login' | 'register' | 'forgot'
+      accountTab: 'profile', // 'profile' | 'history' | 'affiliate' | 'withdraw'
+      toast: null
+    };
+
+    // =========================================================================
+    // 4. HELPERS & SECURITY SIMULATIONS
+    // =========================================================================
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.km[key] || key;
+    }
+
+    function showToast(msg, type = 'info') {
+      state.toast = { msg, type };
+      render();
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        state.toast = null;
+        render();
+      }, 3000);
+    }
+
+    function applySecurityClasses() {
+      document.body.classList.toggle('drm-no-copy', !!state.security.blockLinkCopy);
+      document.body.classList.toggle('drm-no-record', !!state.security.blockScreenRecord);
+    }
+
+    document.addEventListener('copy', (e) => {
+      if (state.security.blockLinkCopy && state.modal === 'player') {
+        e.preventDefault();
+        showToast('DRM Active: ការ Copy Link / អត្ថបទត្រូវបានហាមឃាត់!', 'warn');
+      }
+    });
+
+    document.addEventListener('contextmenu', (e) => {
+      if (state.security.blockLinkCopy && state.modal === 'player') {
+        e.preventDefault();
+        showToast('DRM Active: Right-click Download ត្រូវបានបិទ!', 'warn');
+      }
+    });
+
+    function getCountryLabel(code) {
+      const found = COUNTRIES.find(c => c.id === code);
+      return found ? `${found.flag} ${found.label}` : code;
+    }
+
+    function canWatchMovie(movie) {
+      if (movie.access === 'free') return true;
+      if (state.unlockedMovies.includes(movie.id)) return true;
+      if (movie.access === 'member' && state.vipActiveUntil) return true;
+      return false;
+    }
+
+    function getFilteredMovies() {
+      return state.movies.filter(m => {
+        if (!m.active && state.modal !== 'admin') return false;
+        if (state.country !== 'ALL' && m.country !== state.country) return false;
+        if (state.genre !== 'ALL' && m.genre !== state.genre) return false;
+        if (state.activeNav === 'mylist' && !state.favorites.includes(m.id)) return false;
+        if (state.searchQuery.trim()) {
+          const q = state.searchQuery.toLowerCase();
+          const hay = `${m.title} ${m.genre} ${m.country}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function posterSVG(movie, tall = true) {
+      const [c1, c2, accent] = movie.palette || ['#27272a', '#09090b', '#e11d48'];
+      const h = tall ? 320 : 200;
+      return `
+        <svg viewBox="0 0 220 ${h}" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g_${movie.id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="65%" stop-color="${c2}"/>
+              <stop offset="100%" stop-color="#09090b"/>
+            </linearGradient>
+          </defs>
+          <rect width="220" height="${h}" fill="url(#g_${movie.id})"/>
+          <circle cx="170" cy="58" r="56" fill="${accent}" opacity="0.22"/>
+          <circle cx="48" cy="${h - 45}" r="72" fill="${accent}" opacity="0.14"/>
+          <rect x="14" y="14" width="192" height="${h - 28}" rx="12" fill="none" stroke="rgba(255,255,255,0.12)"/>
+          <text x="24" y="${h - 56}" fill="#ffffff" font-size="16" font-weight="800" font-family="Noto Sans Khmer, Inter, sans-serif">
+            ${escapeXml(movie.title.slice(0, 22))}
+          </text>
+          <text x="24" y="${h - 32}" fill="${accent}" font-size="11" font-weight="700" font-family="Inter, sans-serif">
+            ${escapeXml(movie.country)} • ${escapeXml(movie.quality)}
+          </text>
+        </svg>
+      `;
+    }
+
+    function escapeXml(str) {
+      return String(str).replace(/[<>&'"]/g, c => ({
+        '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
+      }[c]));
+    }
+
+    // =========================================================================
+    // 5. ACTIONS
+    // =========================================================================
+    function openMovie(id) {
+      state.selectedMovieId = id;
+      state.modal = 'movie';
+      render();
+    }
+
+    function openPlayer(id) {
+      state.selectedMovieId = id;
+      state.modal = 'player';
+      const m = state.movies.find(x => x.id === id);
+      if (m) {
+        state.history.unshift({
+          id: 'h_' + Date.now(),
+          type: 'Watch',
+          title: m.title,
+          amount: 0,
+          date: new Date().toISOString().slice(0, 10),
+          status: 'Playing'
+        });
+      }
+      render();
+    }
+
+    function openCheckout(item) {
+      state.checkoutItem = item;
+      state.promoInput = '';
+      state.appliedPromo = null;
+      state.checkoutMethod = 'khqr';
+      state.modal = 'checkout';
+      render();
+    }
+
+    function toggleFavorite(id) {
+      const idx = state.favorites.indexOf(id);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showToast('បានដកចេញពីរឿងដែលចូលចិត្ត');
+      } else {
+        state.favorites.push(id);
+        showToast('បានរក្សាទុកក្នុងរឿងដែលចូលចិត្ត');
+      }
+      render();
+    }
+
+    function completePayment() {
+      const item = state.checkoutItem;
+      if (!item) return;
+      let finalPrice = item.price;
+      if (state.appliedPromo) {
+        finalPrice = Number((finalPrice * (1 - state.appliedPromo.discountPct / 100)).toFixed(2));
+      }
+
+      if (item.type === 'ppv') {
+        if (!state.unlockedMovies.includes(item.id)) state.unlockedMovies.push(item.id);
+      } else if (item.type === 'vip') {
+        const days = item.id === '1m' ? 30 : item.id === '3m' ? 90 : item.id === '6m' ? 180 : 365;
+        const d = new Date(Date.now() + days * 86400000);
+        state.vipActiveUntil = d.toISOString().slice(0, 10);
+      }
+
+      // Affiliate 20% commission simulation
+      const comm = Number((finalPrice * 0.20).toFixed(2));
+      state.affiliateBalance = Number((state.affiliateBalance + comm).toFixed(2));
+
+      state.history.unshift({
+        id: 'tx_' + Date.now(),
+        type: item.type === 'vip' ? 'VIP Plan' : 'PPV Movie',
+        title: `${item.title} (${state.checkoutMethod.toUpperCase()})`,
+        amount: -finalPrice,
+        date: new Date().toISOString().slice(0, 10),
+        status: 'Paid'
+      });
+
+      state.modal = null;
+      showToast(`បង់ប្រាក់ជោគជ័យ $${finalPrice.toFixed(2)}! (Affiliate +$${comm.toFixed(2)})`);
+      render();
+    }
+
+    // =========================================================================
+    // 6. RENDERERS
+    // =========================================================================
+    function renderTopBar() {
+      return `
+        <header class="sticky top-0 z-40 glass-nav border-b border-zinc-800/80">
+          <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <!-- Brand (SabayFlix inspired) -->
+            <div class="flex items-center gap-3">
+              <button onclick="state.activeNav='home';state.country='ALL';state.genre='ALL';render();" class="flex items-center gap-2 text-left">
+                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-crimson to-rose-900 flex items-center justify-center shadow-lg shadow-crimson/30 border border-white/15">
+                  <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+                <div>
+                  <div class="font-extrabold tracking-tight text-sm sm:text-base leading-none text-white">ASIA <span class="text-crimson">CINEMAKH</span></div>
+                  <div class="text-[10px] text-gold font-semibold tracking-wider mt-0.5">${t('brandTag')}</div>
+                </div>
+              </button>
+
+              <!-- Desktop Nav -->
+              <nav class="hidden lg:flex items-center gap-1 ml-4">
+                ${['home', 'reels', 'all', 'mylist'].map(tab => `
+                  <button onclick="state.activeNav='${tab}';render();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${state.activeNav === tab ? 'bg-crimson text-white' : 'text-zinc-300 hover:bg-zinc-800'}">
+                    ${t(tab)}
+                  </button>
+                `).join('')}
+              </nav>
+            </div>
+
+            <!-- Right Utility Icons (Reference Style: Search, Wallet, Promo, Notif + Lang + Admin) -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <button onclick="state.modal='search';render();" class="flex flex-col items-center justify-center px-2 py-1 rounded-xl hover:bg-zinc-800/80 transition" title="${t('search')}">
+                <span class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-200">🔍</span>
+                <span class="hidden sm:block text-[10px] text-zinc-400">${t('search')}</span>
+              </button>
+              <button onclick="state.modal='account';state.accountTab='withdraw';render();" class="flex flex-col items-center justify-center px-2 py-1 rounded-xl hover:bg-zinc-800/80 transition" title="${t('wallet')}">
+                <span class="w-8 h-8 rounded-full bg-rose-950/90 border border-crimson/40 flex items-center justify-center text-rose-200">💳</span>
+                <span class="hidden sm:block text-[10px] text-zinc-300">$${state.walletBalance.toFixed(0)}</span>
+              </button>
+              <button onclick="state.modal='promo';render();" class="flex flex-col items-center justify-center px-2 py-1 rounded-xl hover:bg-zinc-800/80 transition" title="${t('promo')}">
+                <span class="w-8 h-8 rounded-full bg-amber-950/80 border border-gold/40 flex items-center justify-center text-gold">🎁</span>
+                <span class="hidden sm:block text-[10px] text-gold">${t('promo')}</span>
+              </button>
+              <button onclick="state.modal='notif';render();" class="flex flex-col items-center justify-center px-2 py-1 rounded-xl hover:bg-zinc-800/80 transition relative" title="${t('notif')}">
+                <span class="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-zinc-200">🔔</span>
+                <span class="absolute top-1 right-2 w-2 h-2 rounded-full bg-crimson"></span>
+              </button>
+
+              <!-- Language Switcher -->
+              <select onchange="state.lang=this.value;document.documentElement.lang=this.value;render();" class="bg-panel border border-zinc-700 text-xs rounded-xl px-2 py-2 text-zinc-100 focus:outline-none focus:border-crimson">
+                ${LANGUAGES.map(l => `<option value="${l.code}" ${state.lang === l.code ? 'selected' : ''}>${l.label}</option>`).join('')}
+              </select>
+
+              <!-- Super Admin Button -->
+              <button onclick="state.modal='admin';render();" class="px-2.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-zinc-950 font-extrabold text-xs shadow hover:brightness-110 transition">
+                🛡️ ${t('superAdmin')}
+              </button>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderHeroCarousel() {
+      const slide = state.heroSlides[state.heroIndex % state.heroSlides.length] || state.heroSlides[0];
+      const movie = state.movies.find(m => m.id === slide.movieId) || state.movies[0];
+      return `
+        <section class="max-w-7xl mx-auto px-3 sm:px-6 pt-4">
+          <div class="relative rounded-3xl overflow-hidden border border-zinc-800/90 bg-panel shadow-2xl">
+            <div class="h-[340px] sm:h-[420px] w-full relative">
+              <div class="w-full h-full opacity-90">${posterSVG(movie, false)}</div>
+              <div class="absolute inset-0 hero-fade"></div>
+
+              <div class="absolute bottom-0 left-0 right-0 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div class="max-w-xl">
+                  <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson text-white text-xs font-bold mb-2 shadow">
+                    <span>${slide.tag || 'FEATURED'}</span>
+                    <span>•</span>
+                    <span>${t('brandTag')}</span>
+                  </div>
+                  <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">${slide.title}</h1>
+                  <p class="text-xs sm:text-sm text-zinc-300 mt-1">${slide.subtitle}</p>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <button onclick="openMovie('${movie.id}')" class="px-5 py-3 rounded-2xl bg-crimson hover:bg-rose-600 text-white font-bold text-sm shadow-lg shadow-crimson/30 transition">
+                    ▶ ${t('watchNow')}
+                  </button>
+                  <button onclick="toggleFavorite('${movie.id}')" class="px-4 py-3 rounded-2xl bg-zinc-900/90 border border-zinc-700 hover:border-zinc-500 text-white text-sm font-semibold">
+                    ${state.favorites.includes(movie.id) ? '♥' : '♡'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pagination Dots (Reference Style) -->
+            <div class="flex items-center justify-center gap-2 py-3 bg-charcoal/95">
+              ${state.heroSlides.map((s, idx) => `
+                <button onclick="state.heroIndex=${idx};render();" class="h-2 rounded-full transition-all ${idx === state.heroIndex ? 'w-7 bg-crimson' : 'w-2 bg-zinc-600 hover:bg-zinc-400'}"></button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFilters() {
+      return `
+        <section class="max-w-7xl mx-auto px-3 sm:px-6 mt-5 space-y-3">
+          <!-- Country Chips -->
+          <div>
+            <div class="text-xs font-semibold text-zinc-400 mb-1.5 flex items-center justify-between">
+              <span>🌍 ${t('countries')}</span>
+              ${state.country !== 'ALL' || state.genre !== 'ALL' ? `<button onclick="state.country='ALL';state.genre='ALL';render();" class="text-crimson hover:underline">Reset</button>` : ''}
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${COUNTRIES.map(c => `
+                <button onclick="state.country='${c.id}';render();" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border transition ${state.country === c.id ? 'bg-crimson border-crimson text-white shadow' : 'bg-panel border-zinc-800 text-zinc-300 hover:border-zinc-600'}">
+                  ${c.flag} ${c.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Genre Chips -->
+          <div>
+            <div class="text-xs font-semibold text-zinc-400 mb-1.5">🎭 ${t('genres')}</div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${GENRES.map(g => `
+                <button onclick="state.genre='${escapeXml(g)}';render();" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-medium border transition ${state.genre === g ? 'bg-gold text-zinc-950 border-gold font-bold' : 'bg-charcoal border-zinc-800 text-zinc-300 hover:border-zinc-600'}">
+                  ${g === 'ALL' ? t('allGenres') : g}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMovieCard(movie) {
+      const unlocked = canWatchMovie(movie);
+      const badge = unlocked
+        ? `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">${t('unlocked')}</span>`
+        : movie.access === 'member'
+          ? `<span class="px-2 py-0.5 rounded-md bg-crimson text-white text-[10px] font-bold">${t('memberBadge')}</span>`
+          : movie.access === 'ppv'
+            ? `<span class="px-2 py-0.5 rounded-md bg-gold text-zinc-950 text-[10px] font-extrabold">$${Number(movie.price || 1.5).toFixed(2)}</span>`
+            : `<span class="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[10px] font-bold">${t('freeBadge')}</span>`;
+
+      const isFav = state.favorites.includes(movie.id);
+
+      return `
+        <div class="group relative shrink-0 w-36 sm:w-44 rounded-2xl overflow-hidden bg-panel border border-zinc-800/90 hover:border-crimson/70 transition shadow-lg">
+          <div onclick="openMovie('${movie.id}')" class="aspect-[2/3] relative cursor-pointer overflow-hidden">
+            ${posterSVG(movie, true)}
+            <div class="absolute inset-0 poster-shine pointer-events-none"></div>
+            <div class="absolute top-2 left-2 flex flex-col gap-1">
+              ${badge}
+            </div>
+            <button onclick="event.stopPropagation();toggleFavorite('${movie.id}');" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/60 backdrop-blur flex items-center justify-center text-xs ${isFav ? 'text-crimson' : 'text-white'}">
+              ${isFav ? '♥' : '♡'}
+            </button>
+          </div>
+          <div onclick="openMovie('${movie.id}')" class="p-2.5 cursor-pointer">
+            <div class="text-xs sm:text-sm font-bold text-white truncate">${movie.title}</div>
+            <div class="flex items-center justify-between text-[11px] text-zinc-400 mt-1">
+              <span>⏱ ${movie.duration}</span>
+              <span class="text-gold font-semibold">${movie.quality}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFreeTrailersSection() {
+      const trailers = state.movies.filter(m => m.active);
+      return `
+        <section class="max-w-7xl mx-auto px-3 sm:px-6 mt-7">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-gold"></span>
+              ${t('freeTrailers')}
+            </h2>
+            <button onclick="state.activeNav='reels';render();" class="text-xs text-gold font-semibold hover:underline">View All ›</button>
+          </div>
+          <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+            ${trailers.slice(0, 6).map(m => `
+              <div onclick="openPlayer('${m.id}')" class="shrink-0 w-64 sm:w-72 rounded-2xl overflow-hidden bg-panel border border-zinc-800 hover:border-gold/70 cursor-pointer transition group">
+                <div class="h-36 relative overflow-hidden">
+                  ${posterSVG(m, false)}
+                  <div class="absolute inset-0 bg-black/35 flex items-center justify-center">
+                    <div class="w-11 h-11 rounded-full bg-crimson/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">▶</div>
+                  </div>
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-emerald-600 text-[10px] font-bold text-white">FREE CLIP</span>
+                </div>
+                <div class="p-3">
+                  <div class="text-xs font-bold text-white truncate">${m.title}</div>
+                  <div class="text-[11px] text-zinc-400 truncate mt-0.5">${m.shortClip}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMovieShelves() {
+      const filtered = getFilteredMovies();
+      const trending = filtered.slice(0, 8);
+      return `
+        <section class="max-w-7xl mx-auto px-3 sm:px-6 mt-7 space-y-8">
+          <!-- Trending Shelf -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-crimson"></span>
+                ${state.activeNav === 'mylist' ? t('myList') : t('trending')}
+              </h2>
+              <span class="text-xs text-zinc-400">${filtered.length} movies</span>
+            </div>
+            ${trending.length ? `
+              <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                ${trending.map(renderMovieCard).join('')}
+              </div>
+            ` : `
+              <div class="rounded-2xl bg-panel border border-zinc-800 p-8 text-center text-zinc-400 text-sm">
+                មិនមានរឿងតាមការស្វែងរកនេះទេ — សាកល្បងប្តូរប្រទេស ឬប្រភេទរឿង។
+              </div>
+            `}
+          </div>
+
+          <!-- Full Grid Catalog -->
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2 mb-3">
+              <span class="w-1.5 h-5 rounded-full bg-zinc-400"></span>
+              ${t('allMovies')}
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4">
+              ${filtered.map(m => renderMovieCard(m).replace('shrink-0 w-36 sm:w-44', 'w-full')).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderBottomNav() {
+      const items = [
+        { id: 'home', icon: '🏠', label: t('home') },
+        { id: 'reels', icon: '🎬', label: t('reels') },
+        { id: 'all', icon: '🎞️', label: t('allMovies') },
+        { id: 'mylist', icon: '♥', label: t('myList') }
+      ];
+      return `
+        <nav class="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-md glass-nav border border-zinc-700/80 rounded-full px-3 py-2 shadow-2xl flex items-center justify-between">
+          ${items.map(it => `
+            <button onclick="state.activeNav='${it.id}';render();" class="flex flex-col items-center px-3 py-1 rounded-full transition ${state.activeNav === it.id ? 'bg-crimson text-white' : 'text-zinc-300'}">
+              <span class="text-base leading-none">${it.icon}</span>
+              <span class="text-[10px] font-semibold mt-0.5">${it.label}</span>
+            </button>
+          `).join('')}
+          <button onclick="state.modal='account';state.accountTab='profile';render();" class="w-10 h-10 rounded-full bg-zinc-800 border border-zinc-600 flex items-center justify-center text-white font-bold text-xs">
+            ${state.user.loggedIn ? '👤' : 'IN'}
+          </button>
+        </nav>
+      `;
+    }
+
+    // =========================================================================
+    // 7. MODALS (MOVIE, PLAYER, CHECKOUT, ACCOUNT, PROMO, NOTIF, SUPER ADMIN)
+    // =========================================================================
+    function renderModal() {
+      if (!state.modal) return '';
+
+      let body = '';
+      let title = '';
+      let wide = false;
+
+      if (state.modal === 'search') {
+        title = t('search');
+        body = `
+          <input type="text" value="${escapeXml(state.searchQuery)}" oninput="state.searchQuery=this.value;render();" placeholder="វាយឈ្មោះរឿង, ប្រភេទ, ប្រទេស..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-700 text-sm focus:outline-none focus:border-crimson mb-4" autofocus />
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 max-h-96 overflow-y-auto">
+            ${getFilteredMovies().map(m => `
+              <div onclick="openMovie('${m.id}')" class="cursor-pointer rounded-xl overflow-hidden bg-obsidian border border-zinc-800 hover:border-crimson">
+                <div class="h-28">${posterSVG(m, false)}</div>
+                <div class="p-2 text-xs font-bold truncate">${m.title}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.modal === 'movie') {
+        const m = state.movies.find(x => x.id === state.selectedMovieId) || state.movies[0];
+        const unlocked = canWatchMovie(m);
+        title = m.title;
+        body = `
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl overflow-hidden border border-zinc-800 aspect-[2/3]">${posterSVG(m, true)}</div>
+            <div class="sm:col-span-2 space-y-3">
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-800">${getCountryLabel(m.country)}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-800">${m.genre}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-gold/20 text-gold font-bold">${m.quality}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-zinc-800">⏱ ${m.duration}</span>
+              </div>
+              <p class="text-sm text-zinc-300 leading-relaxed">${m.synopsis}</p>
+              <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 text-xs text-zinc-400">
+                🎬 ${m.shortClip}
+              </div>
+
+              <div class="flex flex-wrap gap-2 pt-2">
+                ${unlocked ? `
+                  <button onclick="openPlayer('${m.id}')" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">▶ ${t('watchNow')}</button>
+                ` : `
+                  <button onclick="openCheckout({ type: 'ppv', id: '${m.id}', title: '${escapeXml(m.title)}', price: ${m.price || 1.5} })" class="px-4 py-3 rounded-xl bg-crimson hover:bg-rose-600 text-white font-bold text-sm">
+                    💳 ${t('buyMovie')}
+                  </button>
+                  <button onclick="openPlayer('${m.id}')" class="px-4 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-sm">
+                    Preview Clip
+                  </button>
+                `}
+                <button onclick="toggleFavorite('${m.id}')" class="px-4 py-3 rounded-xl bg-panel border border-zinc-700 text-sm font-semibold">
+                  ${state.favorites.includes(m.id) ? '♥ ' + t('favorited') : '♡ ' + t('favorite')}
+                </button>
+              </div>
+
+              <!-- VIP Plans -->
+              <div class="pt-3 border-t border-zinc-800">
+                <div class="text-xs font-bold text-gold mb-2">👑 ${t('vipPlans')}</div>
+                <div class="grid grid-cols-2 gap-2">
+                  ${VIP_PLANS.map(p => `
+                    <button onclick="openCheckout({ type: 'vip', id: '${p.id}', title: 'VIP ${p.name}', price: ${p.price} })" class="p-2.5 rounded-xl bg-obsidian border border-zinc-800 hover:border-gold text-left transition">
+                      <div class="flex items-center justify-between text-xs font-bold text-white">
+                        <span>${p.name}</span>
+                        <span class="text-gold">$${p.price}</span>
+                      </div>
+                      <div class="text-[10px] text-zinc-400 mt-0.5">${p.badge}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.modal === 'player') {
+        const m = state.movies.find(x => x.id === state.selectedMovieId) || state.movies[0];
+        const unlocked = canWatchMovie(m);
+        title = `${m.title} — ${m.quality}`;
+        wide = true;
+        body = `
+          <div class="space-y-3">
+            <div class="relative rounded-2xl overflow-hidden bg-black border border-zinc-800 aspect-video">
+              <video controls autoplay playsinline class="w-full h-full object-contain" src="${m.videoUrl}"></video>
+              <div class="absolute top-3 right-3 flex gap-1.5 pointer-events-none">
+                ${state.security.blockScreenRecord ? '<span class="px-2 py-1 rounded bg-crimson/90 text-[10px] font-bold text-white">🛡️ NO RECORD</span>' : ''}
+                ${state.security.blockLinkCopy ? '<span class="px-2 py-1 rounded bg-zinc-900/90 text-[10px] font-bold text-gold">🔒 DRM LOCK</span>' : ''}
+              </div>
+            </div>
+            ${!unlocked ? `
+              <div class="p-3 rounded-xl bg-amber-950/50 border border-gold/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="text-amber-200">អ្នកកំពុងមើលឈុតខ្លី (Trailer)។ ដោះសោរឿងពេញ Full HD ក្នុងតម្លៃ $1.50 ឬ VIP។</span>
+                <button onclick="openCheckout({ type: 'ppv', id: '${m.id}', title: '${escapeXml(m.title)}', price: 1.5 })" class="px-3 py-1.5 rounded-lg bg-crimson text-white font-bold">Unlock $1.50</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else if (state.modal === 'checkout') {
+        const item = state.checkoutItem;
+        const pct = state.appliedPromo ? state.appliedPromo.discountPct : 0;
+        const finalPrice = Number((item.price * (1 - pct / 100)).toFixed(2));
+        title = t('checkout');
+        body = `
+          <div class="space-y-4">
+            <div class="p-3.5 rounded-2xl bg-obsidian border border-zinc-800 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-bold text-white">${item.title}</div>
+                <div class="text-xs text-zinc-400">Affiliate Commission: 20% ($${(finalPrice * 0.2).toFixed(2)})</div>
+              </div>
+              <div class="text-right">
+                ${pct ? `<div class="text-xs line-through text-zinc-500">$${item.price.toFixed(2)}</div>` : ''}
+                <div class="text-xl font-extrabold text-gold">$${finalPrice.toFixed(2)}</div>
+              </div>
+            </div>
+
+            <!-- Promo Code -->
+            <div class="flex gap-2">
+              <input id="promoField" value="${escapeXml(state.promoInput)}" oninput="state.promoInput=this.value.toUpperCase()" placeholder="Promo Code (e.g. ASIA2026, VIP50)" class="flex-1 px-3 py-2.5 rounded-xl bg-obsidian border border-zinc-700 text-xs uppercase" />
+              <button onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold">Apply</button>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="grid grid-cols-3 gap-2">
+              ${[
+                { id: 'khqr', label: '🇰🇭 KHQR Bank' },
+                { id: 'crypto', label: '₿ Crypto' },
+                { id: 'card', label: '💳 Visa/Master' }
+              ].map(pm => `
+                <button onclick="state.checkoutMethod='${pm.id}';render();" class="p-3 rounded-xl border text-xs font-bold ${state.checkoutMethod === pm.id ? 'bg-crimson border-crimson text-white' : 'bg-obsidian border-zinc-800 text-zinc-300'}">${pm.label}</button>
+              `).join('')}
+            </div>
+
+            ${state.checkoutMethod === 'khqr' ? `
+              <div class="p-4 rounded-2xl bg-white text-zinc-900 text-center space-y-2">
+                <div class="text-xs font-extrabold tracking-wider text-crimson">${escapeXml(state.gateways.khqrBank)}</div>
+                <div class="w-36 h-36 mx-auto rounded-xl border-4 border-zinc-900 p-2 grid grid-cols-5 gap-1 bg-zinc-50">
+                  ${Array.from({length: 25}).map((_, i) => `<div class="${(i*7+3)%3===0 ? 'bg-zinc-900' : 'bg-transparent'} rounded-sm"></div>`).join('')}
+                </div>
+                <div class="text-xs font-bold">${escapeXml(state.gateways.khqrMerchant)}</div>
+                <div class="text-sm font-black text-crimson">$${finalPrice.toFixed(2)} USD</div>
+              </div>
+            ` : state.checkoutMethod === 'crypto' ? `
+              <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-2 text-xs">
+                <div class="font-bold text-gold">USDT (TRC20): <span class="font-mono text-zinc-200 break-all">${escapeXml(state.gateways.cryptoUSDT)}</span></div>
+                <div class="font-bold text-amber-400">BTC: <span class="font-mono text-zinc-200 break-all">${escapeXml(state.gateways.cryptoBTC)}</span></div>
+                <div class="font-bold text-sky-400">ETH: <span class="font-mono text-zinc-200 break-all">${escapeXml(state.gateways.cryptoETH)}</span></div>
+              </div>
+            ` : `
+              <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-2.5 text-xs">
+                <div class="text-zinc-400">Saved Cards (Auto-charge enabled):</div>
+                ${state.savedCards.map(c => `<div class="p-2.5 rounded-xl bg-panel border border-zinc-700 flex justify-between"><span>${c.brand} •••• ${c.last4}</span><span>Exp ${c.exp}</span></div>`).join('')}
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <input id="newCardNum" placeholder="Add Visa / MasterCard #" class="px-3 py-2 rounded-xl bg-panel border border-zinc-700" />
+                  <button onclick="addDemoCard()" class="px-3 py-2 rounded-xl bg-zinc-800 font-bold">+ Add Card</button>
+                </div>
+              </div>
+            `}
+
+            <button onclick="completePayment()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-crimson to-rose-600 text-white font-extrabold text-sm shadow-lg">
+              Confirm & Auto-Pay $${finalPrice.toFixed(2)}
+            </button>
+          </div>
+        `;
+      } else if (state.modal === 'account') {
+        title = `${state.user.name} — ${t('account')}`;
+        wide = true;
+        body = `
+          <div class="flex flex-wrap gap-2 mb-4">
+            ${[
+              { id: 'profile', label: '👤 Profile / Auth' },
+              { id: 'history', label: '🧾 ' + t('history') },
+              { id: 'affiliate', label: '🤝 ' + t('affiliate') },
+              { id: 'withdraw', label: '🏦 ' + t('transferWithdraw') }
+            ].map(tab => `
+              <button onclick="state.accountTab='${tab.id}';render();" class="px-3.5 py-2 rounded-xl text-xs font-bold ${state.accountTab === tab.id ? 'bg-crimson text-white' : 'bg-obsidian border border-zinc-800 text-zinc-300'}">${tab.label}</button>
+            `).join('')}
+          </div>
+
+          ${state.accountTab === 'profile' ? `
+            <div class="grid sm:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-2">
+                <div class="font-bold text-sm text-white">Email / Phone Sign-In</div>
+                <input id="authEmail" value="${escapeXml(state.user.contact)}" class="w-full px-3 py-2 rounded-xl bg-panel border border-zinc-700" placeholder="Email or Phone" />
+                <input type="password" value="••••••••" class="w-full px-3 py-2 rounded-xl bg-panel border border-zinc-700" placeholder="Password" />
+                <div class="flex gap-2 pt-1">
+                  <button onclick="showToast('បានចូលគណនីជោគជ័យ!')" class="px-4 py-2 rounded-xl bg-crimson text-white font-bold">Sign In</button>
+                  <button onclick="showToast('ផ្ញើលេខកូដ Forgot Password ទៅ Email/Phone រួចរាល់!')" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-200">Forgot Password</button>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-2">
+                <div class="text-zinc-400">Wallet Balance: <span class="text-lg font-extrabold text-gold">$${state.walletBalance.toFixed(2)}</span></div>
+                <div class="text-zinc-400">VIP Status: <span class="font-bold text-emerald-400">${state.vipActiveUntil ? 'Active until ' + state.vipActiveUntil : 'Pay-Per-View / Free'}</span></div>
+                <div class="text-zinc-400">Favorites: <span class="font-bold text-white">${state.favorites.length} movies</span></div>
+              </div>
+            </div>
+          ` : state.accountTab === 'history' ? `
+            <div class="space-y-2 max-h-80 overflow-y-auto text-xs">
+              ${state.history.map(h => `
+                <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 flex items-center justify-between">
+                  <div>
+                    <div class="font-bold text-white">${escapeXml(h.title)}</div>
+                    <div class="text-zinc-400">${h.type} • ${h.date}</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-bold ${h.amount > 0 ? 'text-emerald-400' : 'text-zinc-200'}">${h.amount ? (h.amount > 0 ? '+$' + h.amount.toFixed(2) : '-$' + Math.abs(h.amount).toFixed(2)) : 'FREE'}</div>
+                    <div class="text-[10px] text-zinc-400">${h.status}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : state.accountTab === 'affiliate' ? `
+            <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-3 text-xs">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-zinc-400">Affiliate Commission Rate</div>
+                  <div class="text-2xl font-extrabold text-gold">20% Commission</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-zinc-400">Earned Balance</div>
+                  <div class="text-2xl font-extrabold text-emerald-400">$${state.affiliateBalance.toFixed(2)}</div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <input readonly value="https://asiacinemakh.kh/?ref=${state.referralCode}" class="flex-1 px-3 py-2 rounded-xl bg-panel border border-zinc-700 font-mono" />
+                <button onclick="showToast('Copied Referral Link!')" class="px-4 py-2 rounded-xl bg-crimson text-white font-bold">Copy</button>
+              </div>
+            </div>
+          ` : `
+            <!-- Combined Transfer & Withdraw Option -->
+            <div class="grid sm:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-2.5">
+                <div class="font-bold text-sm text-gold">ផ្ទេរប្រាក់ & ដកប្រាក់ (Combined Option)</div>
+                <select id="wdMode" class="w-full px-3 py-2 rounded-xl bg-panel border border-zinc-700">
+                  <option value="withdraw">ដកប្រាក់ទៅធនាគារ (Withdraw to Bank)</option>
+                  <option value="transfer">ផ្ទេរប្រាក់ទៅគណនីផ្សេង (Transfer to User)</option>
+                </select>
+                <select id="wdBank" class="w-full px-3 py-2 rounded-xl bg-panel border border-zinc-700">
+                  ${state.withdrawBanks.map(b => `<option value="${b.id}">${escapeXml(b.bank)} — ${escapeXml(b.accountNo)}</option>`).join('')}
+                </select>
+                <input id="wdAmount" type="number" step="0.01" placeholder="Amount USD (e.g. 15.00)" class="w-full px-3 py-2 rounded-xl bg-panel border border-zinc-700" />
+                <button onclick="submitWithdraw()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Submit Transfer / Withdraw</button>
+              </div>
+              <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-2">
+                <div class="font-bold text-sm text-white">Add Bank Account for Withdrawal</div>
+                <input id="newBankName" placeholder="Bank Name (ABA, Wing, ACLEDA, KBZ...)" class="w-full px-3 py-2 rounded-xl bg-panel border border-zinc-700" />
+                <input id="newBankAcc" placeholder="Account Number & Holder" class="w-full px-3 py-2 rounded-xl bg-panel border border-zinc-700" />
+                <button onclick="addWithdrawBank()" class="w-full py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 font-bold">+ Add Bank Account</button>
+              </div>
+            </div>
+          `}
+        `;
+      } else if (state.modal === 'promo') {
+        title = t('promo');
+        body = `
+          <div class="space-y-2.5 text-xs">
+            ${Object.entries(PROMO_CODES).map(([code, info]) => `
+              <div class="p-3.5 rounded-2xl bg-obsidian border border-gold/40 flex items-center justify-between">
+                <div>
+                  <div class="font-extrabold text-gold text-sm">${code}</div>
+                  <div class="text-zinc-300">${info.label}</div>
+                </div>
+                <button onclick="state.promoInput='${code}';state.modal=null;showToast('បានរក្សាកូដ ${code}!');render();" class="px-3 py-1.5 rounded-xl bg-gold text-zinc-950 font-bold">Use</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.modal === 'notif') {
+        title = t('notif');
+        body = `
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-xl bg-obsidian border border-zinc-800">🎬 រឿងថ្មី <strong>ផ្ទះខ្មោចលង</strong> មានកម្រិត FULL HD 1080p។</div>
+            <div class="p-3 rounded-xl bg-obsidian border border-zinc-800">🤝 ប្រព័ន្ធ Affiliate ផ្តល់កម្រៃជើងសារ 20% រាល់ការទិញ។</div>
+            <div class="p-3 rounded-xl bg-obsidian border border-zinc-800">🛡️ Super Admin DRM Protection កំពុងដំណើរការ។</div>
+          </div>
+        `;
+      } else if (state.modal === 'admin') {
+        title = `🛡️ ${t('superAdmin')} Console`;
+        wide = true;
+        const tabs = [
+          { id: 'security', label: '🔒 Security & Password' },
+          { id: 'hero', label: '🖼️ Hero Slider' },
+          { id: 'payments', label: '🏦 Payments & Crypto' },
+          { id: 'movies', label: '🎞️ Movie Manager' },
+          { id: 'upload', label: '⬆️ Upload VDO' },
+          { id: 'api', label: '🔌 API Import' }
+        ];
+        body = `
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            ${tabs.map(tb => `
+              <button onclick="state.adminTab='${tb.id}';render();" class="px-3 py-2 rounded-xl text-xs font-bold ${state.adminTab === tb.id ? 'bg-gold text-zinc-950' : 'bg-obsidian border border-zinc-800 text-zinc-300'}">${tb.label}</button>
+            `).join('')}
+          </div>
+
+          ${state.adminTab === 'security' ? `
+            <div class="grid sm:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-3">
+                <div class="font-bold text-sm text-white">DRM & Anti-Hack Toggles</div>
+                ${[
+                  { key: 'blockScreenRecord', label: 'បើក/បិទ ការ Record ជា Video (Screen Record)' },
+                  { key: 'antiHackWaf', label: 'បើក/បិទ Anti-Hack / WAF Protection' },
+                  { key: 'blockLinkCopy', label: 'បើក/បិទ ការលួច Copy Link Download' }
+                ].map(item => `
+                  <label class="flex items-center justify-between p-2.5 rounded-xl bg-panel border border-zinc-800 cursor-pointer">
+                    <span>${item.label}</span>
+                    <input type="checkbox" ${state.security[item.key] ? 'checked' : ''} onchange="state.security.${item.key}=this.checked;applySecurityClasses();showToast('Updated DRM setting');" class="w-4 h-4 accent-crimson" />
+                  </label>
+                `).join('')}
+              </div>
+              <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-2.5">
+                <div class="font-bold text-sm text-white">Change Super Admin Password (Phone / Email)</div>
+                <input value="${escapeXml(state.security.adminContact)}" oninput="state.security.adminContact=this.value" placeholder="Admin Phone or Email" class="w-full px-3 py-2 rounded-xl bg-panel border border-zinc-700" />
+                <input id="adminNewPass" type="password" placeholder="New Password" class="w-full px-3 py-2 rounded-xl bg-panel border border-zinc-700" />
+                <button onclick="showToast('បានប្តូរពាក្យសម្ងាត់ Super Admin ជោគជ័យ!')" class="px-4 py-2.5 rounded-xl bg-crimson text-white font-bold">Update Admin Password</button>
+              </div>
+            </div>
+          ` : state.adminTab === 'hero' ? `
+            <div class="space-y-3 text-xs">
+              ${state.heroSlides.map((s, idx) => `
+                <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 grid sm:grid-cols-3 gap-2">
+                  <input value="${escapeXml(s.title)}" oninput="state.heroSlides[${idx}].title=this.value" class="px-3 py-2 rounded-lg bg-panel border border-zinc-700" placeholder="Hero Title" />
+                  <input value="${escapeXml(s.subtitle)}" oninput="state.heroSlides[${idx}].subtitle=this.value" class="px-3 py-2 rounded-lg bg-panel border border-zinc-700" placeholder="Subtitle" />
+                  <input value="${escapeXml(s.tag)}" oninput="state.heroSlides[${idx}].tag=this.value" class="px-3 py-2 rounded-lg bg-panel border border-zinc-700" placeholder="Tag" />
+                </div>
+              `).join('')}
+              <button onclick="showToast('បានរក្សាទុក Homepage Hero Slider!')" class="px-4 py-2.5 rounded-xl bg-gold text-zinc-950 font-bold">Save Hero Banners</button>
+            </div>
+          ` : state.adminTab === 'payments' ? `
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 space-y-2">
+                <div class="font-bold text-gold">KHQR & Card Gateways</div>
+                <input value="${escapeXml(state.gateways.khqrBank)}" oninput="state.gateways.khqrBank=this.value" class="w-full px-3 py-2 rounded-lg bg-panel border border-zinc-700" />
+                <input value="${escapeXml(state.gateways.khqrMerchant)}" oninput="state.gateways.khqrMerchant=this.value" class="w-full px-3 py-2 rounded-lg bg-panel border border-zinc-700" />
+                <input value="${escapeXml(state.gateways.cardProcessor)}" oninput="state.gateways.cardProcessor=this.value" class="w-full px-3 py-2 rounded-lg bg-panel border border-zinc-700" />
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian border border-zinc-800 space-y-2">
+                <div class="font-bold text-emerald-400">Crypto Wallets (Editable)</div>
+                <input value="${escapeXml(state.gateways.cryptoUSDT)}" oninput="state.gateways.cryptoUSDT=this.value" class="w-full px-3 py-2 rounded-lg bg-panel border border-zinc-700 font-mono" />
+                <input value="${escapeXml(state.gateways.cryptoBTC)}" oninput="state.gateways.cryptoBTC=this.value" class="w-full px-3 py-2 rounded-lg bg-panel border border-zinc-700 font-mono" />
+                <input value="${escapeXml(state.gateways.cryptoETH)}" oninput="state.gateways.cryptoETH=this.value" class="w-full px-3 py-2 rounded-lg bg-panel border border-zinc-700 font-mono" />
+              </div>
+            </div>
+          ` : state.adminTab === 'movies' ? `
+            <div class="overflow-x-auto max-h-96 text-xs">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-zinc-800 text-zinc-400">
+                    <th class="py-2 pr-2">Title</th>
+                    <th class="py-2 px-2">Access</th>
+                    <th class="py-2 px-2">Price ($)</th>
+                    <th class="py-2 px-2">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${state.movies.map((m, idx) => `
+                    <tr class="border-b border-zinc-800/60">
+                      <td class="py-2 pr-2 font-bold">${escapeXml(m.title)}</td>
+                      <td class="py-2 px-2">
+                        <select onchange="state.movies[${idx}].access=this.value;render();" class="bg-panel border border-zinc-700 rounded px-2 py-1">
+                          <option value="free" ${m.access==='free'?'selected':''}>free</option>
+                          <option value="member" ${m.access==='member'?'selected':''}>member</option>
+                          <option value="ppv" ${m.access==='ppv'?'selected':''}>ppv</option>
+                        </select>
+                      </td>
+                      <td class="py-2 px-2">
+                        <input type="number" step="0.5" value="${m.price || 1.5}" onchange="state.movies[${idx}].price=Number(this.value)" class="w-16 bg-panel border border-zinc-700 rounded px-2 py-1" />
+                      </td>
+                      <td class="py-2 px-2">
+                        <button onclick="state.movies[${idx}].active=!state.movies[${idx}].active;render();" class="px-2.5 py-1 rounded font-bold ${m.active ? 'bg-emerald-600 text-white' : 'bg-zinc-700 text-zinc-300'}">${m.active ? 'ON' : 'OFF'}</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : state.adminTab === 'upload' ? `
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <input id="upTitle" placeholder="ចំណងជើងរឿង (Movie Title)" class="px-3 py-2.5 rounded-xl bg-obsidian border border-zinc-700" />
+              <select id="upCountry" class="px-3 py-2.5 rounded-xl bg-obsidian border border-zinc-700">
+                ${COUNTRIES.filter(c=>c.id!=='ALL').map(c=>`<option value="${c.id}">${c.label}</option>`).join('')}
+              </select>
+              <select id="upGenre" class="px-3 py-2.5 rounded-xl bg-obsidian border border-zinc-700">
+                ${GENRES.filter(g=>g!=='ALL').map(g=>`<option value="${escapeXml(g)}">${g}</option>`).join('')}
+              </select>
+              <input id="upUrl" placeholder="Video Link / MP4 / HLS URL" class="px-3 py-2.5 rounded-xl bg-obsidian border border-zinc-700" />
+              <button onclick="uploadMovie()" class="sm:col-span-2 py-3 rounded-xl bg-crimson text-white font-bold">+ បញ្ចូលរឿងថ្មីចូល Asia Cinemakh</button>
+            </div>
+          ` : `
+            <div class="p-4 rounded-2xl bg-obsidian border border-zinc-800 space-y-3 text-xs">
+              <div class="font-bold text-sm text-gold">API Import Connector (TMDB / Partner Feed)</div>
+              <input id="apiEndpoint" value="https://api.asiacinemakh.kh/v1/movies/trending" class="w-full px-3 py-2.5 rounded-xl bg-panel border border-zinc-700 font-mono" />
+              <button onclick="importApiMovies()" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold">⚡ Fetch & Import 2 New Movies</button>
+            </div>
+          `}
+        `;
+      }
+
+      return `
+        <div onclick="if(event.target===this){state.modal=null;render();}" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+          <div class="w-full ${wide ? 'max-w-4xl' : 'max-w-xl'} bg-charcoal border border-zinc-700/80 rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="px-5 py-4 border-b border-zinc-800 flex items-center justify-between">
+              <h3 class="font-extrabold text-sm sm:text-base text-white truncate">${title}</h3>
+              <button onclick="state.modal=null;render();" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold">✕</button>
+            </div>
+            <div class="p-5 overflow-y-auto">${body}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. FORM HANDLERS
+    // =========================================================================
+    function applyPromoCode() {
+      const code = (state.promoInput || '').trim().toUpperCase();
+      if (PROMO_CODES[code]) {
+        state.appliedPromo = PROMO_CODES[code];
+        showToast(`Applied ${code} (${state.appliedPromo.discountPct}% OFF)`);
+      } else {
+        state.appliedPromo = null;
+        showToast('កូដប្រម៉ូសិនមិនត្រឹមត្រូវ (សាក ASIA2026)', 'warn');
+      }
+      render();
+    }
+
+    function addDemoCard() {
+      const num = (document.getElementById('newCardNum')?.value || '').replace(/\D/g, '');
+      if (num.length < 4) return showToast('បញ្ចូលលេខកាតយ៉ាងហោចណាស់ 4 ខ្ទង់', 'warn');
+      state.savedCards.push({ id: 'c_' + Date.now(), brand: 'CARD', last4: num.slice(-4), exp: '12/30' });
+      showToast('បានបន្ថែមកាតសម្រាប់កាត់លុយស្វ័យប្រវត្តិ!');
+      render();
+    }
+
+    function addWithdrawBank() {
+      const bank = (document.getElementById('newBankName')?.value || '').trim();
+      const acc = (document.getElementById('newBankAcc')?.value || '').trim();
+      if (!bank || !acc) return showToast('សូមបំពេញឈ្មោះធនាគារ និងលេខគណនី', 'warn');
+      state.withdrawBanks.push({ id: 'b_' + Date.now(), bank, accountName: state.user.name.toUpperCase(), accountNo: acc });
+      showToast('បានបន្ថែមគណនីធនាគារសម្រាប់ដកប្រាក់!');
+      render();
+    }
+
+    function submitWithdraw() {
+      const amt = Number(document.getElementById('wdAmount')?.value || 0);
+      const mode = document.getElementById('wdMode')?.value || 'withdraw';
+      if (amt <= 0 || amt > state.walletBalance) return showToast('ទឹកប្រាក់មិនគ្រប់គ្រាន់ ឬមិនត្រឹមត្រូវ', 'warn');
+      state.walletBalance = Number((state.walletBalance - amt).toFixed(2));
+      state.history.unshift({
+        id: 'wd_' + Date.now(),
+        type: mode === 'withdraw' ? 'Withdraw' : 'Transfer',
+        title: `Bank ${mode.toUpperCase()}`,
+        amount: -amt,
+        date: new Date().toISOString().slice(0, 10),
+        status: 'Processing'
+      });
+      showToast(`បានផ្ញើសំណើ ${mode} $${amt.toFixed(2)} រួចរាល់!`);
+      render();
+    }
+
+    function uploadMovie() {
+      const title = (document.getElementById('upTitle')?.value || '').trim();
+      const country = document.getElementById('upCountry')?.value || 'KH';
+      const genre = document.getElementById('upGenre')?.value || 'Action';
+      const url = (document.getElementById('upUrl')?.value || '').trim() || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+      if (!title) return showToast('សូមបញ្ចូលចំណងជើងរឿង', 'warn');
+      state.movies.unshift({
+        id: 'm_' + Date.now(),
+        title,
+        country,
+        genre,
+        duration: '1h 45m',
+        quality: 'FULL HD',
+        access: 'ppv',
+        price: 1.50,
+        active: true,
+        palette: ['#1d4ed8', '#09090b', '#38bdf8'],
+        shortClip: 'ឈុតខ្លី Full HD ទើបបញ្ចូលថ្មី...',
+        videoUrl: url,
+        synopsis: 'រឿងថ្មីបញ្ចូលដោយ Super Admin នៅលើ Asia Cinemakh។'
+      });
+      showToast(`បានបន្ថែមរឿង "${title}" ជោគជ័យ!`);
+      render();
+    }
+
+    function importApiMovies() {
+      const imported = [
+        {
+          id: 'api_' + Date.now() + '_1',
+          title: 'រាត្រីបាត់ខ្លួន (Vanished Night API)',
+          country: 'TW',
+          genre: 'Mystery',
+          duration: '1h 54m',
+          quality: 'FULL HD',
+          access: 'member',
+          price: 1.50,
+          active: true,
+          palette: ['#312e81', '#09090b', '#818cf8'],
+          shortClip: 'ឈុតខ្លី 0:36 — Imported via API feed.',
+          videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+          synopsis: 'Imported automatically via API connector.'
+        },
+        {
+          id: 'api_' + Date.now() + '_2',
+          title: 'ដំណើរកោះមាស (Golden Isle API)',
+          country: 'LA',
+          genre: 'រឿងកម្សត់និងអប់រំ (Drama & Education)',
+          duration: '1h 47m',
+          quality: 'FULL HD',
+          access: 'free',
+          price: 0,
+          active: true,
+          palette: ['#065f46', '#09090b', '#34d399'],
+          shortClip: 'ឈុតខ្លី 0:41 — Imported via API feed.',
+          videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
+          synopsis: 'Imported automatically via API connector.'
+        }
+      ];
+      state.movies.unshift(...imported);
+      showToast('បាននាំចូលរឿងថ្មី 2 រឿងតាម API រួចរាល់!');
+      render();
+    }
+
+    // =========================================================================
+    // 9. ROOT RENDER
+    // =========================================================================
+    function render() {
+      applySecurityClasses();
+      const root = document.getElementById('app');
+      root.innerHTML = `
+        ${renderTopBar()}
+        ${state.activeNav !== 'reels' ? renderHeroCarousel() : ''}
+        ${renderFilters()}
+        ${state.activeNav === 'reels' ? renderFreeTrailersSection() : (renderFreeTrailersSection() + renderMovieShelves())}
+        ${renderBottomNav()}
+        ${renderModal()}
+        ${state.toast ? `
+          <div class="fixed bottom-20 lg:bottom-6 right-4 z-[60] toast-enter px-4 py-3 rounded-2xl shadow-2xl text-xs font-bold border ${state.toast.type === 'warn' ? 'bg-amber-950 border-gold text-amber-200' : 'bg-zinc-900 border-crimson text-white'}">
+            ${escapeXml(state.toast.msg)}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
